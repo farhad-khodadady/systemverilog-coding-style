@@ -163,6 +163,7 @@ rule is checked by Verible with the configuration in this repository; the rest a
 | 3.13 | Use one reset style per module. FPGA-only designs may use `srst` (synchronous, active high) instead.            | Vendor flip-flops and DSP/RAM blocks map synchronous resets more efficiently.   |      |
 | 3.14 | Reset only what needs it: FSM state, valid bits, counters. Datapath registers qualified by a valid get none.    | Less reset fan-out and area, better timing and RAM/SRL inference.              |      |
 | 3.15 | Every clock-domain crossing goes through a dedicated synchronizer module and is marked with `// CDC:`.           | RTL simulation does not find CDC bugs, so they must be easy to audit.           |      |
+| 3.16 | Never use independent per-bit synchronizers on a raw multi-bit value. Use Gray-code synchronization for counters or pointers, a request/acknowledge handshake, or an asynchronous FIFO. | Bits that change together can arrive in different cycles and form an incoherent value. |      |
 
 ### 4. Declarations & types
 
@@ -255,7 +256,7 @@ module sync_fifo_wrapper
 | `FIXME` | Known wrong behaviour that must be fixed before release.                                     |
 | `HACK`  | A deliberate workaround: say why it is needed and what the proper fix is.                    |
 | `NOTE`  | A non-obvious decision, assumption or constraint the reader must know.                       |
-| `CDC`   | A clock-domain crossing: name the source and destination domains and the synchronizer used.  |
+| `CDC`   | Name the source and destination clock domains, the crossing type, and the synchronizer instance. Example `// CDC: sys -> axi, Gray-coded pointer, u_sync_ptr`. |
 | `LINT`  | The justification for a lint waiver, on the line above the waiver.                           |
 
 ### 9. Verification code
@@ -278,6 +279,7 @@ module sync_fifo_wrapper
 | 10.1 | Every file passes `verible-verilog-lint` with this configuration and is formatted with `verible-verilog-format`. | The style is enforced by tools, not by memory.                          |
 | 10.2 | Waive a lint rule only on the line that needs it, with a `// LINT:` reason ([docs/verible.md, section 4](docs/verible.md#4-waivers)). | Every exception is deliberate and explained.                            |
 | 10.3 | CI runs lint, the format check and the testbenches on every push and pull request.                            | Nothing that breaks the style or the tests reaches `main`.              |
+| 10.4 | Use structural analysis tools to check clock-domain crossings (CDC) and reset-domain crossings (RDC).         | Verible lint and RTL simulation do not provide these structural checks. |
 
 ---
 
@@ -295,7 +297,10 @@ or code is reproduced from them.
 - C. E. Cummings, "full_case parallel_case, the Evil Twins of Verilog Synthesis", SNUG 1999.
 - C. E. Cummings, D. Mills, S. Golson, "Asynchronous & Synchronous Reset Design Techniques — Part
   Deux", SNUG 2003.
-- AMD, *UltraFast Design Methodology Guide for FPGAs and SoCs* (UG949)
+- C. E. Cummings, [Clock Domain Crossing (CDC) Design & Verification Techniques Using SystemVerilog](https://github.com/zhangzek/Clock-Domain-Crossing-Design/blob/master/doc%26paper/CummingsSNUG2008Boston_CDC.pdf),
+  SNUG Boston, 2008, sections 4–5.
+- AMD, *UltraFast Design Methodology Guide for FPGAs and SoCs* (UG949),
+  [Clock Domain Crossing](https://docs.amd.com/r/en-US/ug949-vivado-design-methodology/Clock-Domain-Crossing).
 - lowRISC, [Verilog Coding Style Guide](https://github.com/lowRISC/style-guides/blob/master/VerilogCodingStyle.md):
   a widely used open style guide. Several naming conventions here (`_i`/`_o`, `_d`/`_q`) are
   deliberately the same, so code can move between projects.
