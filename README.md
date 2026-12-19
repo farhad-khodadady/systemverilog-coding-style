@@ -297,10 +297,8 @@ or code is reproduced from them.
 - C. E. Cummings, "full_case parallel_case, the Evil Twins of Verilog Synthesis", SNUG 1999.
 - C. E. Cummings, D. Mills, S. Golson, "Asynchronous & Synchronous Reset Design Techniques — Part
   Deux", SNUG 2003.
-- C. E. Cummings, [Clock Domain Crossing (CDC) Design & Verification Techniques Using SystemVerilog](https://github.com/zhangzek/Clock-Domain-Crossing-Design/blob/master/doc%26paper/CummingsSNUG2008Boston_CDC.pdf),
-  SNUG Boston, 2008, sections 4–5.
-- AMD, *UltraFast Design Methodology Guide for FPGAs and SoCs* (UG949),
-  [Clock Domain Crossing](https://docs.amd.com/r/en-US/ug949-vivado-design-methodology/Clock-Domain-Crossing).
+- C. E. Cummings, "Clock Domain Crossing (CDC) Design & Verification Techniques Using SystemVerilog", SNUG Boston, 2008.
+- AMD, *UltraFast Design Methodology Guide for FPGAs and SoCs* (UG949)
 - lowRISC, [Verilog Coding Style Guide](https://github.com/lowRISC/style-guides/blob/master/VerilogCodingStyle.md):
   a widely used open style guide. Several naming conventions here (`_i`/`_o`, `_d`/`_q`) are
   deliberately the same, so code can move between projects.

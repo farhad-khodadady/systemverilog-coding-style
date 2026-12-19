@@ -10,7 +10,7 @@ changes to stay compliant.
 ### Added
 
 - Rule 3.16 for multi-bit clock-domain crossings, crossing types in `// CDC:` tags, structural
-  CDC/RDC tooling guidance, and CDC references.
+  CDC/RDC tooling guidance, and a CDC reference.
 
 ## [1.0.0] - 2026-10-28
 
